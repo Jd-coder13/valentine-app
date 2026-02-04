@@ -1,0 +1,131 @@
+* {
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  margin: 0;
+  height: 100vh;
+  background: radial-gradient(circle at top, #ffb3c6, #ff4d6d);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+/* CARD */
+.card {
+  background: white;
+  padding: 60px;
+  width: min(580px, 90vw);
+  min-height: 420px;
+  border-radius: 40px;
+  text-align: center;
+  position: relative;
+  box-shadow: 0 40px 90px rgba(0, 0, 0, 0.25);
+  z-index: 2;
+}
+
+h1 {
+  color: #ff4d6d;
+  font-size: clamp(26px, 5vw, 34px);
+}
+
+/* BUTTON BASE */
+button {
+  width: 140px;
+  height: 52px;
+  border: none;
+  border-radius: 999px;
+  font-size: 18px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* YES BUTTON */
+.yes {
+  background: linear-gradient(135deg, #ff4d6d, #ff8fab);
+  color: white;
+  margin: 60px auto 0;
+}
+
+.yes:hover {
+  animation: heartbeat 0.9s infinite;
+}
+
+@keyframes heartbeat {
+  0% { transform: scale(1); }
+  25% { transform: scale(1.12); }
+  50% { transform: scale(1); }
+  75% { transform: scale(1.08); }
+}
+
+/* NO BUTTON — FULL SCREEN ESCAPE */
+.no {
+  position: fixed;
+  background: #eee;
+  color: #444;
+  transition:
+    left 0.45s ease,
+    top 0.45s ease,
+    background 0.4s ease,
+    box-shadow 0.4s ease;
+  z-index: 3;
+}
+
+/* NO → YES */
+.no.turned-yes {
+  background: linear-gradient(135deg, #ff4d6d, #ff8fab);
+  color: white;
+  box-shadow: 0 0 18px rgba(255, 77, 109, 0.6);
+}
+
+/* FINAL */
+.final {
+  animation: fadeIn 1.8s ease forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+}
+
+.bouquet {
+  font-size: 90px;
+  animation: float 2.5s ease-in-out infinite;
+}
+
+@keyframes float {
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.typewriter {
+  white-space: pre-wrap;
+  font-size: clamp(18px, 4vw, 22px);
+  color: #ff4d6d;
+  margin-top: 30px;
+  line-height: 1.6;
+}
+
+/* CONFETTI */
+.confetti {
+  position: fixed;
+  top: -10px;
+  width: 12px;
+  height: 12px;
+  background: pink;
+  animation: fall 3s linear forwards;
+  z-index: 5;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(120vh) rotate(720deg);
+  }
+}
